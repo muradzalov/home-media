@@ -5,7 +5,7 @@ An on-demand Jellyfin server for a Windows desktop and an LG webOS TV on the sam
 ## Watching
 
 1. Double-click **Jellyfin** on the desktop. The Home Media window starts the server if needed. Minimize it to keep the taskbar icon visible. To keep the icon after exiting, right-click the running app on the taskbar and choose **Pin to taskbar**.
-2. Open Jellyfin on the TV. On first use, enter the address shown by **Check server**. Choose Quick Connect, then run **3 Pair TV** on the PC and enter the code shown on your own TV. The TV uses a non-admin account called LivingRoom.
+2. Open Jellyfin on the TV. The paired TV should remember **LivingRoom**. If a sign-in screen appears on either device, select **LivingRoom**, leave the password blank, keep **Remember Me** checked and choose **Sign In** if needed. On a new TV, first enter the address shown by **Check server**. **3 Pair TV** is an optional fallback for Quick Connect.
 3. Use the remote to browse, play, pause and resume. After watching, put the PC to sleep as usual. Closing the app window leaves the server running. Use the Jellyfin admin dashboard for a clean server shutdown.
 
 ## Desktop app
@@ -35,11 +35,12 @@ This repository versions helper scripts. It does not contain an installer or a b
 - Server configuration and database files live in %LOCALAPPDATA%\HomeMedia\data. Stop Jellyfin before making an offline backup or replacing binaries. Back up media separately. Keep the portable installation updated.
 - For a fresh setup, bind only to loopback during initial configuration. Disable remote connections, automatic port mapping and discovery. Create a separate viewer without administration or deletion rights. Add the libraries above, then bind to the desktop's home-network IPv4 address and loopback. Limit LAN subnets to the desktop, loopback and TV. Restrict the inbound Windows rule to this executable, the TV source address, the home interface and TCP 8096.
 - This installation uses AMD AMF when transcoding is necessary. Direct Play is preferred. Test-HomeMedia.ps1 reports the server address, folder presence and local firewall status. End-to-end playback still needs a TV.
-- Pair-TV.ps1 uses a Windows-protected LivingRoom.xml credential in %LOCALAPPDATA%\HomeMedia, available to the same Windows account on this PC. **Show local login** reveals the saved initial credentials. Store them in a password manager. If the viewer password changes, refresh its saved login under the original Windows account with the command below. Repeat with Admin and Admin.xml if that password changes.
+- LivingRoom is visible and has no password. Anyone who can reach it from a permitted address can view the library and share playback history. Keep external access disabled and the network limited to trusted devices. Pair-TV.ps1 expects this local-only viewer account. If you add a viewer password later, use direct sign-in instead.
+- **Show local login** retrieves only the administrator password. The admin account is hidden on the sign-in screen. Use manual login for administration. If you change its password, update the Windows-protected copy from the same Windows account on this PC.
 
 ```powershell
-Get-Credential -UserName LivingRoom -Message 'Enter the current Jellyfin password' |
-    Export-Clixml -LiteralPath "$env:LOCALAPPDATA\HomeMedia\LivingRoom.xml"
+Get-Credential -UserName Admin -Message 'Enter the current Jellyfin administrator password' |
+    Export-Clixml -LiteralPath "$env:LOCALAPPDATA\HomeMedia\Admin.xml"
 ```
 
 ## If the TV cannot connect

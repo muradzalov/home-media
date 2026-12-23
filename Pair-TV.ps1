@@ -1,4 +1,4 @@
-# Authorize only the non-administrator account using its Windows-protected login.
+# Alternate sign-in for the local, password-free viewer.
 [CmdletBinding()]
 param([string]$Code)
 $ErrorActionPreference = 'Stop'
@@ -13,8 +13,6 @@ if (!$Code) {
 }
 $Code = $Code -replace '\s',''
 if ($Code -notmatch '^[0-9]{6}$') { throw 'Expected a six-digit TV code.' }
-$cred = Import-Clixml -LiteralPath "$base\LivingRoom.xml"
-if ($cred.UserName -ne 'LivingRoom') { throw 'Expected the LivingRoom account.' }
 $request = @{
     Headers = @{Authorization='MediaBrowser Client="HomeMedia", Device="Desktop", DeviceId="HomeMedia-Pair", Version="1.0"'}
     Method = 'Post'
@@ -22,12 +20,14 @@ $request = @{
     MaximumRedirection = 0
 }
 $url = 'http://127.0.0.1:8096'
-$body = @{Username=$cred.UserName; Pw=$cred.GetNetworkCredential().Password} | ConvertTo-Json -Compress
+$body = @{Username='LivingRoom'; Pw=''} | ConvertTo-Json -Compress
 $login = Invoke-RestMethod @request -Uri "$url/Users/AuthenticateByName" -ContentType 'application/json' -Body $body
 if (!$login.AccessToken) { throw 'Unable to sign in.' }
 $request.Headers.Authorization += ', Token="' + $login.AccessToken + '"'
 try {
-    if ($login.User.Policy.IsAdministrator -ne $false) { throw 'Refusing to pair an administrator.' }
+    if ($login.User.Policy.IsAdministrator -ne $false -or $login.User.Policy.EnableRemoteAccess -ne $false) {
+        throw 'Pairing requires a local viewer without administrator privileges.'
+    }
     $ok = Invoke-RestMethod @request -Uri "$url/QuickConnect/Authorize?code=$Code"
     if ($ok -ne $true) { throw 'The code expired. Try again with a fresh code.' }
     Write-Output 'Paired as LivingRoom. Return to the TV.'

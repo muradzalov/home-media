@@ -12,7 +12,14 @@ An on-demand Jellyfin server for a Windows desktop and an LG webOS TV on the sam
 
 Run `./Build-Desktop.ps1` from Windows PowerShell after installing the portable server. It builds HomeMedia.cs with the Windows .NET Framework compiler and uses the installed Jellyfin icon. The app and shortcuts stay local. **Open Jellyfin** opens the web interface and **Media folders** opens the library in Explorer. The status reflects the local server health check, not network access from the TV.
 
-The first connection also requires a local Windows Firewall exception. On the configured PC, review the local script in %LOCALAPPDATA%\HomeMedia\Allow-LG.ps1. The desktop shortcut **2 Allow LG TV** runs it. Right-click and choose **Run as administrator**. Confirm the displayed addresses before typing YES. **Undo TV access** reverses the rule the same way. Do not open a router port.
+The first connection also requires a local Windows Firewall exception. On the configured PC, review the local script in %LOCALAPPDATA%\HomeMedia\Allow-LG.ps1. The desktop shortcut **2 Allow LG TV** runs it. Right-click and choose **Run as administrator**. Confirm the displayed addresses before typing YES. **Undo TV access** blocks that TCP rule. Other rules, including UDP, remain unchanged. Check for broader exceptions separately. Do not open a router port.
+
+## Local helper backups
+
+Keep machine-specific copies in %LOCALAPPDATA%\HomeMedia, outside this checkout.
+
+- **Show-Login.ps1** is the viewer for the administrator credential. Copy it beside the locally created Admin.xml to restore the helper. Never put Admin.xml in the repo. The protected file depends on the original Windows account and computer. Keep a separate recovery copy of the password in a password manager.
+- **Allow-LG.ps1.example** is a template for an existing Jellyfin inbound TCP rule on the Public Wi-Fi profile. Copy it outside the repo as Allow-LG.ps1. Replace the four placeholders for the local firewall rule name, PC IPv4 address, TV IPv4 address and TV MAC address. The rule name is the Windows rule's internal Name, not DisplayName. Review the script and run it with -CheckOnly before applying it. This template does not recreate a missing rule.
 
 ## Adding media
 

@@ -4,9 +4,13 @@ An on-demand Jellyfin server for a Windows desktop and an LG webOS TV on the sam
 
 ## Watching
 
-1. Open **Home Media** on the Windows desktop and choose **1 Start Jellyfin**. Leave the minimized server console open. Starting again while the server is running is safe.
+1. Double-click **Jellyfin** on the desktop. The Home Media window starts the server if needed. Minimize it to keep the taskbar icon visible. To keep the icon after exiting, right-click the running app on the taskbar and choose **Pin to taskbar**.
 2. Open Jellyfin on the TV. On first use, enter the address shown by **Check server**. Choose Quick Connect, then run **3 Pair TV** on the PC and enter the code shown on your own TV. The TV uses a non-admin account called LivingRoom.
-3. Use the remote to browse, play, pause and resume. After watching, put the PC to sleep as usual. For a clean server shutdown, press Ctrl+C in the server console or use the admin dashboard.
+3. Use the remote to browse, play, pause and resume. After watching, put the PC to sleep as usual. Closing the app window leaves the server running. Use the Jellyfin admin dashboard for a clean server shutdown.
+
+## Desktop app
+
+Run `./Build-Desktop.ps1` from Windows PowerShell after installing the portable server. It builds HomeMedia.cs with the Windows .NET Framework compiler and uses the installed Jellyfin icon. The app and shortcuts stay local. **Open Jellyfin** opens the web interface and **Media folders** opens the library in Explorer. The status reflects the local server health check, not network access from the TV.
 
 The first connection also requires a local Windows Firewall exception. On the configured PC, review the local script in %LOCALAPPDATA%\HomeMedia\Allow-LG.ps1. The desktop shortcut **2 Allow LG TV** runs it. Right-click and choose **Run as administrator**. Confirm the displayed addresses before typing YES. **Undo TV access** reverses the rule the same way. Do not open a router port.
 

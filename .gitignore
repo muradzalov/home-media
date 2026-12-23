@@ -5,3 +5,5 @@
 !/Test-HomeMedia.ps1
 !/Initialize-Library.ps1
 !/Pair-TV.ps1
+!/HomeMedia.cs
+!/Build-Desktop.ps1

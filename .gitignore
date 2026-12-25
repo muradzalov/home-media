@@ -8,4 +8,5 @@
 !/HomeMedia.cs
 !/Build-Desktop.ps1
 !/Show-Login.ps1
-!/Allow-LG.ps1.example
+!/Allow-TV.ps1
+!/Prepare-Desktop.ps1
